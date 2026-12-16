@@ -1,8 +1,17 @@
-import { NavLink } from 'react-router-dom'
+import {NavLink, useNavigate } from 'react-router-dom'
+import { useProfile } from '../../features/profile/context/ProfileContext'
+import userPng from "../../assets/img/usuario.png"
 import { useAuth } from '../../context/AuthContext'
 
 const Sidebar = () => {
-    const { user } = useAuth()
+    const { profile } = useProfile()
+    const {logout} = useAuth()
+    const navigate = useNavigate()
+
+    const handleLogout = () => {
+        logout()
+        navigate("/login")
+    }
 
     return (
         <aside>
@@ -16,22 +25,26 @@ const Sidebar = () => {
                 <li><NavLink to="/myProjects">My Projects</NavLink></li>
                 <li><NavLink to="/myProfile">My Profile</NavLink></li>
                 <li>Fauvorites</li>
-                <li>Contacto</li>
+                <li>Contact</li>
             </ul>
             <br />
             <br />
             <div>
                 <article>
-                    {user.avatar}
-                    {user.username}
+                    <img src={profile?.avatar ? profile?.avatar : userPng}
+                        alt={`Avatar of ${profile?.username}`}
+                        width={50}
+                        height={50}
+                    />
+                    {profile?.username}
                     <br />
                     <span>
-                        {user.role}
+                        {profile?.role}
                     </span>
                 </article>
             </div>
             <div>
-                <span></span>
+                <button onClick={handleLogout}>Logout</button>
             </div>
         </aside>
     )
