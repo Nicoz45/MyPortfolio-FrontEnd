@@ -26,7 +26,7 @@ export const ProfileProvider = ({ children }) => {
                 }
             } catch (error) {
                 if(!isCancelled){
-                    setLoadError(error || "Error fetching profile")
+                    setLoadError(getErrorMessage(error, "error fetching profile"))
                 }
             }
             finally{
