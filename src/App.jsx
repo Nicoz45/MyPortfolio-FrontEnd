@@ -6,13 +6,33 @@ import UserCreateContainer from './features/users/containers/UserCreateContainer
 import HomePage from './features/Home/containers/HomePage.jsx'
 import MainLayout from './shared/Layout/MainLayout.jsx'
 import ProjectsContainer from './features/projects/containers/ProjectsContainer.jsx'
+import { useAuth } from './context/AuthContext.jsx'
+import { ProfileProvider } from './features/profile/context/ProfileContext.jsx'
+import ProfileContainer from './features/profile/containers/ProfileContainer.jsx'
 
+// wrapper con el key. Lee el usuario con useAuth, si no hay devuelve directamente sus hijos, sin provider, si hay usuario, renderiza el ProfileProvider con el id del usuario como key.
+// Esto remonta al loguearse a proposito.
+const ProfileProviderBoundary = ({children}) => {
+    const {user} = useAuth()
+
+    if(!user){
+        return <>{children}</>
+    }
+
+    return (
+        <ProfileProvider key={user._id}>
+            {children}
+        </ProfileProvider>
+    )
+}
 
 const App = () => {
 
     return (
+        <ProfileProviderBoundary>
         <Routes>
             <Route element={<ProtectedRoute><MainLayout /></ProtectedRoute>}>
+                <Route path='/myProfile' element={<ProfileContainer/>}/>
                 <Route path='/user/new'
                     element={<ProtectedRoute allowedRoles={["admin"]}>
                         <UserCreateContainer />
@@ -31,6 +51,7 @@ const App = () => {
             <Route path='*' element={<Navigate to="/homePage" replace />} />
             <Route path='/login' element={<LoginForm />} />
         </Routes>
+        </ProfileProviderBoundary>
     )
 }
 
