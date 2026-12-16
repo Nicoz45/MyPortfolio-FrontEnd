@@ -54,17 +54,16 @@ const ProfileContainer = () => {
                     title="Edit profile"
                     role='dialog'
                     onClose={closeModal}
-                    children={
-                        <ProfileForm
-                            initialData={profile}
-                            onSave={handleSave}
-                            onCancel={closeModal}
-                            error={actionError}
-                            fieldErrors={fieldErrors}
-                            loading={isSaving}
-                        />
-                    }
-                />
+                >
+                    <ProfileForm
+                        initialData={profile}
+                        onSave={handleSave}
+                        onCancel={closeModal}
+                        error={actionError}
+                        fieldErrors={fieldErrors}
+                        loading={isSaving}
+                    />
+                </GenericModal>
             )}
         </section>
     )
