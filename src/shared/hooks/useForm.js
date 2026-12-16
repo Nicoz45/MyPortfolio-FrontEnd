@@ -5,10 +5,10 @@ const useForm = (initialFormState, onSubmit) => {
 
     // onInputChange, gestiona el evento de cambio de los inputs del formulario, actualiza el estado del formulario con los valores ingresados por el usuario
     const onInputChange = (e) => {
-        const { name, value } = e.target
+        const { name, value, type, checked} = e.target
         setValues((currentValues) => ({
             ...currentValues,
-            [name]: value
+            [name]: type === "checkbox" ? checked : value
         }))
     }
 
@@ -25,17 +25,12 @@ const useForm = (initialFormState, onSubmit) => {
         return onSubmit(values)
     }
 
-    // reseteamos el formulario a su estado inicial, para limpiar los campos del formulario
-    const resetForm = () => {
-        setValues(initialFormState)
-    }
 
     return {
         values,
         onInputChange,
         setFieldValue,
-        handleSubmit,
-        resetForm
+        handleSubmit
     }
 }
 
