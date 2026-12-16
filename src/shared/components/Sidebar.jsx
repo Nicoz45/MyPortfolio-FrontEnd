@@ -14,6 +14,7 @@ const Sidebar = () => {
             <ul>
                 <li>Home</li>
                 <li><NavLink to="/myProjects">My Projects</NavLink></li>
+                <li><NavLink to="/myProfile">My Profile</NavLink></li>
                 <li>Fauvorites</li>
                 <li>Contacto</li>
             </ul>
@@ -28,6 +29,9 @@ const Sidebar = () => {
                         {user.role}
                     </span>
                 </article>
+            </div>
+            <div>
+                <span></span>
             </div>
         </aside>
     )
