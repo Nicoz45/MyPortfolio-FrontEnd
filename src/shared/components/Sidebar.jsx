@@ -5,7 +5,7 @@ import { useAuth } from '../../context/AuthContext'
 
 const Sidebar = () => {
     const { profile } = useProfile()
-    const {logout} = useAuth()
+    const {logout, user} = useAuth()
     const navigate = useNavigate()
 
     const handleLogout = () => {
@@ -26,6 +26,7 @@ const Sidebar = () => {
                 <li><NavLink to="/myProfile">My Profile</NavLink></li>
                 <li>Fauvorites</li>
                 <li>Contact</li>
+                {user?.role === "admin" && <li><NavLink to={"/users"}>Users</NavLink></li>}
             </ul>
             <br />
             <br />
