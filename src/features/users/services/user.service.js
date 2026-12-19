@@ -72,3 +72,13 @@ export const getUserByUsername = async (username) => {
         throw error
     }
 }
+
+export const searchPublicUsers = async ({query, limit = 10}) => {
+    try {
+        const res_http = await api.get("/api/users/search", {params: {query, limit}})
+        return res_http.data
+    } catch (error) {
+        console.error(error.response?.data || error.message)
+        throw error
+    }
+}
