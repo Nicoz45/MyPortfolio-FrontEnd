@@ -19,7 +19,7 @@ export const deleteProject = async (project_id) => {
     await api.delete(`/projects/${project_id}`)
 }
 
-export const searchPublicProjects = async ({ query, limit = 10 }) => {
+export const searchPublicProjects = async ({ query, limit = 10, signal}) => {
     const { data } = await api.get("/projects/search", {params: {query, limit}, signal})
     return data.projects
 }

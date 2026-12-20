@@ -71,7 +71,7 @@ export const getUserByUsername = async (username) => {
     }
 }
 
-export const searchPublicUsers = async ({ query, limit = 10 }) => {
+export const searchPublicUsers = async ({ query, limit = 10 , signal}) => {
     const { data } = await api.get("/api/users/search", { params: { query, limit }, signal})
     return data.users
 }
