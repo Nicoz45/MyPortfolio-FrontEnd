@@ -1,5 +1,5 @@
 
-const SearchBar = ({ value, onChange, placeholder = "Search... " }) => {
+const SearchBar = ({ value, onChange, placeholder = "Search..." }) => {
     return (
         <div>
             <input type="search" 
