@@ -1,5 +1,3 @@
-import axios from "axios";
-import ENVIRONMENT from "../../../config/env.config";
 import api from "../../../api/Axios";
 
 export const createUser = async (userData) => {
@@ -73,12 +71,7 @@ export const getUserByUsername = async (username) => {
     }
 }
 
-export const searchPublicUsers = async ({query, limit = 10}) => {
-    try {
-        const res_http = await api.get("/api/users/search", {params: {query, limit}})
-        return res_http.data
-    } catch (error) {
-        console.error(error.response?.data || error.message)
-        throw error
-    }
+export const searchPublicUsers = async ({ query, limit = 10 }) => {
+    const { data } = await api.get("/api/users/search", { params: { query, limit }, signal})
+    return data.users
 }
