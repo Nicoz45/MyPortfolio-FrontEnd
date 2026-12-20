@@ -1,8 +1,12 @@
 
-const SearchBar = ({ value, onChange, onSubmit, placeholder = "Search... " }) => {
+const SearchBar = ({ value, onChange, placeholder = "Search... " }) => {
     return (
         <div>
-            <input type="search" />
+            <input type="search" 
+                value={value}
+                onChange={(e) => onChange(e.target.value)}
+                placeholder={placeholder}
+            />
         </div>
     )
 }
