@@ -1,6 +1,6 @@
 import userPng from "../../../assets/img/usuario.png"
 
-const ProfileView = ({ profile }) => {
+const ProfileView = ({ profile, showPreferences = true }) => {
 
     return (
         <section>
@@ -13,7 +13,7 @@ const ProfileView = ({ profile }) => {
                 />
             </div>
             <div>
-                <h3>{profile.fullName || profile.username}</h3>
+                <h2>{profile.fullName || profile.username}</h2>
                 <span>({profile.username})</span>
             </div>
             <p>{profile.bio}</p>
@@ -29,11 +29,13 @@ const ProfileView = ({ profile }) => {
                 <p>LinkedIn</p>
                 {profile.linkedin ? <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">{profile.linkedin}</a> : <span>Not specified</span >}
             </div>
-            <div>
-                <p>Preferences</p>
-                <p>Email notifications: {profile.preferences?.emailNotifications ? "Enabled" : "Disabled"}</p>
-                <p>Profile Visibility: {profile.preferences?.profileVisibility === "public" ? "Public" : "Private"}</p>
-            </div>
+            {showPreferences &&
+                <div>
+                    <p>Preferences</p>
+                    <p>Email notifications: {profile.preferences?.emailNotifications ? "Enabled" : "Disabled"}</p>
+                    <p>Profile Visibility: {profile.preferences?.profileVisibility === "public" ? "Public" : "Private"}</p>
+                </div>
+            }
         </section>
     )
 }
