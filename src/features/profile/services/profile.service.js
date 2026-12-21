@@ -11,6 +11,6 @@ export const updateMyProfile = async (update_data) => {
 }
 
 export const getPublicProfile = async (username, signal) => {
-    const { data } = await api.get(`/api/users/username/${encodeURIComponent(username)}/`, { signal })
+    const { data } = await api.get(`/api/users/username/${encodeURIComponent(username)}`, { signal })
     return data.user
 }
