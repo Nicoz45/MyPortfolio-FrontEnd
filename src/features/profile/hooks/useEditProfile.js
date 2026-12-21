@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react'
-import { useProfile } from '../context/ProfileContext'
+import useProfile from './useProfile'
 import { getErrorFieldMessage, getErrorMessage } from '../../../shared/utils/getErrorMessage'
 
 const useEditProfile = () => {
