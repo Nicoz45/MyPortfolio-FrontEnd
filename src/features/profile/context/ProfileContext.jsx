@@ -1,11 +1,10 @@
-import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "../../../context/AuthContext";
 import { getMyProfile, updateMyProfile } from "../services/profile.service";
 import { getErrorMessage } from "../../../shared/utils/getErrorMessage";
+import ProfileContext from "./ProfileContextValue";
 
 
-
-const ProfileContext = createContext(null)
 
 export const ProfileProvider = ({ children }) => {
     const { user } = useAuth()
@@ -68,15 +67,5 @@ export const ProfileProvider = ({ children }) => {
         >
             {children}
         </ProfileContext.Provider>
-    )                                       
-} 
-
-export const useProfile = () => {
-    const context = useContext(ProfileContext)
-
-    if(context === null){
-        throw new Error("useProfile must be used within a ProfileProvider")
-    }
-
-    return context
+    )
 }
