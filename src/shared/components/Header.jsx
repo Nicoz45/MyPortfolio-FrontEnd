@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom"
 import { useAuth } from "../../context/AuthContext"
-import { useProfile } from "../../features/profile/context/ProfileContext"
+import useProfile from "../../features/profile/hooks/useProfile"
 import { useState } from "react"
 
 const Header = () => {

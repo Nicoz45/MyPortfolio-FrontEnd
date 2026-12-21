@@ -1,5 +1,5 @@
 import {NavLink, useNavigate } from 'react-router-dom'
-import { useProfile } from '../../features/profile/context/ProfileContext'
+import useProfile from '../../features/profile/hooks/useProfile'
 import userPng from "../../assets/img/usuario.png"
 import { useAuth } from '../../context/AuthContext'
 
