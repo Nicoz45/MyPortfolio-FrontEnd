@@ -9,6 +9,7 @@ import ProjectsContainer from './features/projects/containers/ProjectsContainer.
 import { useAuth } from './context/AuthContext.jsx'
 import { ProfileProvider } from './features/profile/context/ProfileContext.jsx'
 import ProfileContainer from './features/profile/containers/ProfileContainer.jsx'
+import PublicProfileContainer from './features/profile/containers/PublicProfileContainer.jsx'
 
 // wrapper con el key. Lee el usuario con useAuth, si no hay devuelve directamente sus hijos, sin provider, si hay usuario, renderiza el ProfileProvider con el id del usuario como key.
 // Esto remonta al loguearse a proposito.
@@ -33,6 +34,7 @@ const App = () => {
         <Routes>
             <Route element={<ProtectedRoute><MainLayout /></ProtectedRoute>}>
                 <Route path='/myProfile' element={<ProfileContainer/>}/>
+                <Route path='/profiles/:username' element={<PublicProfileContainer/>}/>
                 <Route path='/user/new'
                     element={<ProtectedRoute allowedRoles={["admin"]}>
                         <UserCreateContainer />
