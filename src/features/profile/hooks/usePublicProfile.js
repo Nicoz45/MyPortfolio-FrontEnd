@@ -12,10 +12,15 @@ const usePublicProfile = (username) => {
 
     const retry = useCallback(() => {
         setRetryCount((prev) => prev + 1)
-    })
+    }, [])
 
     useEffect(() => {
-        if(!username) return
+        if(!username){
+            setLoading(false)
+            setNotFound(true)
+            setProfile(null)
+            return
+        }
         const controller = new AbortController()
         setLoading(true)
         setProfile(null)
@@ -25,7 +30,6 @@ const usePublicProfile = (username) => {
         const fetchPublicProfile = async () => {
             try {
                 const data = await getPublicProfile(username, controller.signal)
-                console.log(data)
                 setProfile(data)
             } catch (error) {
                 if(axios.isCancel(error)|| controller.signal.aborted){
@@ -33,10 +37,9 @@ const usePublicProfile = (username) => {
                     return
                 }
                 if(error.response?.status === 404){
-                    console.error(error.message)
                     setNotFound(true)
                 }else{
-                    setError(getErrorMessage(error, "Error retreaving profile"))
+                    setError(getErrorMessage(error, "Error getting profile"))
                 }
             }finally{
                 if(!controller.signal.aborted){
@@ -45,7 +48,6 @@ const usePublicProfile = (username) => {
             }
         }
         fetchPublicProfile()
-
         
         return () => {
             controller.abort()
