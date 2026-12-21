@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useProfile } from '../context/ProfileContext'
+import useProfile from '../hooks/useProfile'
 import useEditProfile from '../hooks/useEditProfile'
 import ProfileView from '../components/ProfileView'
 import GenericModal from '../../../shared/components/GenericModal'
@@ -35,6 +35,7 @@ const ProfileContainer = () => {
 
     return (
         <section>
+            <h1>My Profile</h1>
             {loading && <p>Loading profile...</p>}
             {loadError &&
                 <div>
