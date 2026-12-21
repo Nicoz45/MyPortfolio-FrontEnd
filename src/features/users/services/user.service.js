@@ -62,13 +62,8 @@ export const deleteUser = async (user_id) => {
 }
 
 export const getUserByUsername = async (username) => {
-    try {
-        const res_http = await api.get(`/api/users/username/${username}`)
-        return res_http.data
-    } catch (error) {
-        console.error(error.response?.data || error.message)
-        throw error
-    }
+    const {data} = await api.get(`/api/users/username/${username}`)
+    return data.user
 }
 
 export const searchPublicUsers = async ({ query, limit = 10 , signal}) => {
