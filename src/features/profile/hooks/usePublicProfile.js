@@ -33,7 +33,6 @@ const usePublicProfile = (username) => {
                 setProfile(data)
             } catch (error) {
                 if(axios.isCancel(error)|| controller.signal.aborted){
-                    console.error(error.message)
                     return
                 }
                 if(error.response?.status === 404){
